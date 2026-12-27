@@ -1,0 +1,93 @@
+html<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student ID Card Generator</title>
+<style>
+* { box-sizing: border-box; font-family: Arial, sans-serif; }
+body { background: #f0f2f5; margin: 0; padding: 20px; display: flex; justify-content: center; }
+.container { background: white; width: 100%; max-width: 420px; padding: 20px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+h1 { text-align: center; font-size: 22px; margin-bottom: 5px; color: #1a3a5f; }
+.subtitle { text-align: center; color: #666; font-size: 14px; margin-top: 0; }
+label { display: block; margin-top: 12px; margin-bottom: 5px; font-weight: bold; font-size: 14px; }
+input { width: 100%; padding: 11px; border: 1px solid #ccc; border-radius: 8px; font-size: 15px; outline: none; }
+button { width: 100%; margin-top: 18px; padding: 12px; background: #1a3a5f; color: white; border: none; border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer; }
+#error-message { display: none; background: #ffe0e0; color: #c00; padding: 10px; border-radius: 8px; text-align: center; font-size: 14px; }
+#id-card { display: none; margin-top: 25px; background: linear-gradient(135deg, #1a3a5f, #2a6cb6); color: white; border-radius: 12px; padding: 18px; }
+.card-top { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(255,255,255,0.3); padding-bottom: 10px; }
+.card-top h2 { font-size: 15px; margin: 0; }
+.card-top span { font-size: 11px; background: #ffcc00; color: #000; padding: 4px 8px; border-radius: 20px; font-weight: bold; }
+.card-body { display: flex; gap: 15px; margin-top: 15px; align-items: center; }
+.avatar { font-size: 45px; background: white; width: 70px; height: 70px; border-radius: 50%; display: flex; justify-content: center; align-items: center; flex-shrink: 0; }
+.details p { margin: 6px 0; font-size: 14px; }
+.valid { text-align: center; font-size: 11px; letter-spacing: 2px; margin-top: 15px; opacity: 0.8; }
+</style>
+</head>
+<body>
+<div class="container">
+<h1>Student ID Card Generator</h1>
+<p class="subtitle">Fill your details to generate your ID card</p>
+<form id="student-form">
+<label>Full Name</label>
+<input type="text" id="name" placeholder="e.g. Jibril Ismail">
+<label>School</label>
+<input type="text" id="school" placeholder="e.g. Northwest University Kano">
+<label>Course</label>
+<input type="text" id="course" placeholder="e.g. Computer Science">
+<label>UG Number</label>
+<input type="text" id="ug-number" placeholder="e.g. UG123456">
+<p id="error-message"></p>
+<button type="submit">Generate ID Card</button>
+</form>
+<div id="id-card">
+<div class="card-top"><h2 id="card-school">Northwest University Kano</h2><span>STUDENT ID</span></div>
+<div class="card-body"><div class="avatar">🎓</div>
+<div class="details">
+<p><b>Name:</b> <span id="card-name"></span></p>
+<p><b>Course:</b> <span id="card-course"></span></p>
+<p><b>UG Number:</b> <span id="card-ug-number"></span></p>
+<p><b>ID No:</b> <span id="card-id"></span></p>
+</div></div>
+<p class="valid">VALID STUDENT • 2026</p>
+</div></div>
+<script>
+let myForm = document.getElementById("student-form"); // carry the form
+
+myForm.addEventListener("submit", function(e){ // when person click submit
+  e.preventDefault(); // make page no reload
+
+  // carry wetin user type for form
+  let name = document.getElementById("name").value;
+  let school = document.getElementById("school").value;
+  let course = document.getElementById("course").value;
+  let ugNumber = document.getElementById("ug-number").value;
+
+  // carry error and card
+  let error = document.getElementById("error-message");
+  let card = document.getElementById("id-card");
+
+  // check if any field empty
+  if(name == "" || school == "" || course == "" || ugNumber == ""){
+    error.innerHTML = "Please fill all the fields"; // show error
+    error.style.display = "block"; // make error show
+    card.style.display = "none"; // hide card
+  } else {
+    error.style.display = "none"; // hide error because everything don complete
+
+    // put user info for card
+    document.getElementById("card-name").innerHTML = name;
+    document.getElementById("card-school").innerHTML = school;
+    document.getElementById("card-course").innerHTML = course;
+    document.getElementById("card-ug-number").innerHTML = ugNumber;
+
+    // make small ID number
+    let random = Math.floor(Math.random() * 9000) + 1000;
+    document.getElementById("card-id").innerHTML = "STU-" + random;
+
+    card.style.display = "block"; // show card now
+  }
+});
+</script>
+</body>
+</html>
